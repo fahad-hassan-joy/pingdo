@@ -1,7 +1,9 @@
-// Load saved tasks and audio settings from localStorage
+// Load saved tasks, theme, and ringtone preferences
 let tasks = JSON.parse(localStorage.getItem('myTasks')) || [];
 let customToneUrl = localStorage.getItem('customTone') || '';
 let activePreset = localStorage.getItem('pingdoPresetTone') || 'aurora';
+let activeTheme = localStorage.getItem('pingdoTheme') || 'dark';
+let activeFilter = 'all';
 
 const alarmAudio = document.getElementById('alarmAudio');
 const addBtn = document.getElementById('addBtn');
@@ -10,8 +12,24 @@ const ringtoneInput = document.getElementById('ringtoneInput');
 const presetToneSelect = document.getElementById('presetToneSelect');
 const previewToneBtn = document.getElementById('previewToneBtn');
 const alarmPopup = document.getElementById('alarmPopup');
+const themeToggleBtn = document.getElementById('themeToggleBtn');
 
-// 12 built-in synthesized ringtone patterns (notes in Hz + waveform + tempo)
+// Apply saved theme (Ocean Dark vs Light Mint/White)
+function applyTheme(theme) {
+    const isMint = theme === 'mint';
+    document.body.classList.toggle('theme-mint', isMint);
+    themeToggleBtn.textContent = isMint ? 'Ocean Dark' : 'Light Mint';
+    localStorage.setItem('pingdoTheme', theme);
+}
+
+applyTheme(activeTheme);
+
+themeToggleBtn.addEventListener('click', () => {
+    activeTheme = activeTheme === 'mint' ? 'dark' : 'mint';
+    applyTheme(activeTheme);
+});
+
+// 12 built-in Web Audio synthesized ringtones
 const BUILTIN_TONES = {
     aurora:  { wave: 'sine',     notes: [523.25, 659.25, 783.99, 1046.5], step: 0.16, repeat: 1500 },
     ocean:   { wave: 'sine',     notes: [392.00, 493.88, 587.33, 739.99], step: 0.22, repeat: 1700 },
@@ -362,6 +380,16 @@ function renderClockDial() {
     }
 }
 
+// Filter pills
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        saveAndRender();
+    });
+});
+
 // Add task
 addBtn.addEventListener('click', function() {
     const title = document.getElementById('taskTitle').value.trim();
@@ -410,9 +438,17 @@ function saveAndRender() {
     const list = document.getElementById('taskList');
     const counter = document.getElementById('taskCounter');
     list.innerHTML = '';
-    counter.textContent = `${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'}`;
 
-    tasks.forEach(task => {
+    const doneCount = tasks.filter(t => t.completed).length;
+    counter.textContent = `${doneCount}/${tasks.length} done`;
+
+    const visibleTasks = tasks.filter(task => {
+        if (activeFilter === 'active') return !task.completed;
+        if (activeFilter === 'done') return task.completed;
+        return true;
+    });
+
+    visibleTasks.forEach(task => {
         list.innerHTML += `
             <div class="task-item ${task.completed ? 'completed' : ''}">
                 <div class="task-left">
@@ -425,6 +461,7 @@ function saveAndRender() {
                     <div class="task-info">
                         <h4>${task.title}</h4>
                         <small>${formatDateTime(task.date, task.time)}</small>
+                        <span class="tone-pill">${task.tone || 'aurora'}</span>
                     </div>
                 </div>
                 <div class="actions">
