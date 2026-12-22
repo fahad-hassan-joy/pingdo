@@ -1,109 +1,242 @@
-/* Reset and base styles */
+/* Reset and smooth scrolling */
 * {
     box-sizing: border-box;
-    font-family: sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     margin: 0;
     padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background: linear-gradient(160deg, #06283d 0%, #0d4f5c 55%, #0f766e 100%);
+    background: radial-gradient(circle at top right, #0f766e 0%, #093a4a 45%, #041e2e 100%);
     color: #e6fffa;
-    padding: 20px;
+    padding: 22px 16px 40px;
     max-width: 500px;
     margin: auto;
     min-height: 100vh;
 }
 
-h2 {
+/* Header */
+.app-header {
     text-align: center;
     margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 28px;
     color: #5eead4;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
 }
 
-/* Main form card */
+.subtitle {
+    font-size: 13px;
+    color: #99f6e4;
+    opacity: 0.8;
+    margin-top: 4px;
+}
+
+/* Glassmorphism main form card */
 .card {
-    background: rgba(8, 47, 73, 0.88);
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid rgba(45, 212, 191, 0.35);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-    margin-bottom: 20px;
+    background: rgba(7, 42, 64, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(94, 234, 212, 0.25);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+    margin-bottom: 22px;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
 }
 
-.card input,
-.card > button,
-.picker-trigger {
+.card input[type="text"],
+.card input[type="file"],
+.tone-box select {
     width: 100%;
-    padding: 12px;
-    margin-top: 10px;
-    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 8px;
+    border-radius: 12px;
     font-size: 15px;
+    background: rgba(4, 47, 46, 0.85);
+    color: #f0fdfa;
+    border: 1px solid rgba(45, 212, 191, 0.45);
+    outline: none;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 
-.card input {
-    background: #042f2e;
-    color: #f0fdfa;
-    border: 1px solid #2dd4bf;
+.card input[type="text"]:focus,
+.tone-box select:focus {
+    border-color: #5eead4;
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22);
+    background: rgba(4, 47, 46, 1);
 }
 
 .card input::placeholder {
     color: #99f6e4;
+    opacity: 0.75;
 }
 
-.card > button,
-.modal-actions button {
-    background: linear-gradient(90deg, #0284c7, #0d9488);
-    color: #ffffff;
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
-    padding: 12px;
-    border-radius: 8px;
-}
-
+/* Date & Time trigger buttons */
 .picker-row {
     display: flex;
     gap: 10px;
+    margin-top: 12px;
 }
 
 .picker-trigger {
-    background: #042f2e;
-    border: 1px solid #2dd4bf;
-    color: #99f6e4;
-    font-weight: 600;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(4, 47, 46, 0.85);
+    border: 1px solid rgba(45, 212, 191, 0.45);
+    color: #f0fdfa;
     text-align: left;
-    font-size: 13px;
     cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.picker-trigger span {
+.picker-trigger:hover {
+    border-color: #5eead4;
+    background: rgba(13, 148, 136, 0.22);
+}
+
+.picker-trigger:active {
+    transform: scale(0.97);
+}
+
+.trigger-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #5eead4;
+}
+
+.picker-trigger strong {
+    font-size: 14px;
     color: #ffffff;
 }
 
+/* Ringtone section */
 .tone-box {
-    font-size: 14px;
+    font-size: 13px;
     color: #99f6e4;
-    margin-top: 10px;
+    margin-top: 14px;
 }
 
-/* Task list items */
+.tone-select-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.tone-select-row select {
+    margin-top: 6px;
+    flex: 1;
+}
+
+.preview-btn {
+    margin-top: 6px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid #2dd4bf;
+    background: rgba(13, 148, 136, 0.3);
+    color: #5eead4;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.16s ease;
+}
+
+.preview-btn:hover {
+    background: rgba(13, 148, 136, 0.5);
+}
+
+.preview-btn:active {
+    transform: scale(0.95);
+}
+
+.upload-label {
+    display: block;
+    margin-top: 4px;
+}
+
+/* Primary Add Task button */
+.primary-cta {
+    width: 100%;
+    padding: 13px;
+    margin-top: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #0284c7 0%, #0d9488 55%, #14b8a6 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.38);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.primary-cta:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 8px 22px rgba(20, 184, 166, 0.48);
+}
+
+.primary-cta:active {
+    transform: scale(0.97);
+}
+
+/* Task list header & items */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #99f6e4;
+    padding: 0 4px 10px;
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 .task-item {
-    background: rgba(7, 45, 62, 0.92);
-    padding: 12px;
-    border-radius: 10px;
+    background: rgba(7, 45, 62, 0.82);
+    backdrop-filter: blur(10px);
+    padding: 13px 14px;
+    border-radius: 14px;
     margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    border: 1px solid rgba(45, 212, 191, 0.2);
     border-left: 5px solid #2dd4bf;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    animation: slideUpFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.2s ease, opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
 }
 
 .task-item.completed {
-    opacity: 0.6;
+    opacity: 0.58;
     border-left-color: #64748b;
 }
 
@@ -115,16 +248,23 @@ h2 {
 }
 
 .task-checkbox {
-    width: 20px;
-    height: 20px;
+    width: 21px;
+    height: 21px;
     accent-color: #2dd4bf;
     cursor: pointer;
     flex-shrink: 0;
+    transition: transform 0.15s ease;
+}
+
+.task-checkbox:active {
+    transform: scale(0.88);
 }
 
 .task-info h4 {
     margin-bottom: 4px;
     color: #f0fdfa;
+    font-size: 15px;
+    transition: color 0.2s ease;
 }
 
 .task-item.completed .task-info h4 {
@@ -134,6 +274,7 @@ h2 {
 
 .task-info small {
     color: #7dd3fc;
+    font-size: 12px;
 }
 
 .actions {
@@ -142,13 +283,22 @@ h2 {
 }
 
 .actions button {
-    padding: 6px 10px;
+    padding: 7px 11px;
     font-size: 12px;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     color: #ffffff;
-    font-weight: bold;
+    font-weight: 600;
     cursor: pointer;
+    transition: transform 0.15s ease, filter 0.18s ease;
+}
+
+.actions button:hover {
+    filter: brightness(1.1);
+}
+
+.actions button:active {
+    transform: scale(0.94);
 }
 
 .cal-btn {
@@ -159,26 +309,41 @@ h2 {
     background: #be123c;
 }
 
-/* Modal shared styles */
+/* Smooth modal transitions */
 .modal-backdrop {
-    display: none;
+    display: flex;
     position: fixed;
     inset: 0;
-    background: rgba(2, 20, 32, 0.88);
+    background: rgba(2, 18, 28, 0.82);
+    backdrop-filter: blur(6px);
     justify-content: center;
     align-items: center;
     padding: 16px;
     z-index: 900;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+}
+
+.modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .modal-box {
     width: 100%;
     max-width: 340px;
     background: #06283d;
-    border: 1px solid #2dd4bf;
-    border-radius: 14px;
-    padding: 16px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(45, 212, 191, 0.55);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    transform: translateY(16px) scale(0.95);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop.open .modal-box {
+    transform: translateY(0) scale(1);
 }
 
 .modal-header {
@@ -193,18 +358,23 @@ h2 {
     height: 38px;
     padding: 0;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #0d9488;
     color: #ffffff;
     font-weight: bold;
     cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.modal-header .nav-btn:active {
+    transform: scale(0.92);
 }
 
 .weekdays,
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
+    gap: 5px;
     text-align: center;
 }
 
@@ -216,13 +386,22 @@ h2 {
 
 .calendar-grid .day-btn {
     width: 100%;
-    padding: 8px 0;
+    padding: 9px 0;
     border: none;
-    background: rgba(15, 118, 110, 0.28);
+    background: rgba(15, 118, 110, 0.24);
     color: #f0fdfa;
-    border-radius: 8px;
+    border-radius: 9px;
     font-size: 13px;
     cursor: pointer;
+    transition: background 0.18s ease, transform 0.14s ease;
+}
+
+.calendar-grid .day-btn:hover {
+    background: rgba(45, 212, 191, 0.35);
+}
+
+.calendar-grid .day-btn:active {
+    transform: scale(0.9);
 }
 
 .calendar-grid .day-btn.selected {
@@ -245,16 +424,23 @@ h2 {
     margin-bottom: 14px;
 }
 
+.colon {
+    font-size: 22px;
+    font-weight: bold;
+    color: #5eead4;
+}
+
 .clock-readout .time-tab {
     width: 64px;
     padding: 8px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 22px;
     font-weight: bold;
     background: #042f2e;
     color: #99f6e4;
     cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .clock-readout .time-tab.active {
@@ -272,12 +458,13 @@ h2 {
     width: 48px;
     padding: 4px;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
     font-size: 11px;
     font-weight: bold;
     background: #042f2e;
     color: #ffffff;
     cursor: pointer;
+    transition: background 0.2s ease;
 }
 
 .ampm-toggle .ampm-btn.active {
@@ -290,8 +477,9 @@ h2 {
     height: 230px;
     margin: 0 auto 14px;
     border-radius: 50%;
-    background: #042f2e;
+    background: radial-gradient(circle, #063f3d 0%, #032221 100%);
     border: 2px solid #2dd4bf;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);
 }
 
 .clock-center {
@@ -315,6 +503,7 @@ h2 {
     left: 50%;
     transform-origin: bottom center;
     transform: translateX(-50%) rotate(0deg);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 2;
 }
 
@@ -329,6 +518,11 @@ h2 {
     color: #e6fffa;
     cursor: pointer;
     transform: translate(-50%, -50%);
+    transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.clock-num:hover {
+    background: rgba(45, 212, 191, 0.25);
 }
 
 .clock-num.active {
@@ -345,18 +539,37 @@ h2 {
 
 .modal-actions button {
     flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #0284c7, #0d9488);
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.18s ease;
+}
+
+.modal-actions button:active {
+    transform: scale(0.96);
 }
 
 .modal-actions .secondary-btn {
     background: #334155;
 }
 
-/* Alarm popup */
+/* Alarm popup with pulse animation */
+@keyframes pulseRing {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
 #alarmPopup {
-    display: none;
+    display: flex;
     position: fixed;
     inset: 0;
-    background: rgba(4, 30, 44, 0.94);
+    background: rgba(4, 26, 40, 0.94);
+    backdrop-filter: blur(10px);
     color: #f0fdfa;
     flex-direction: column;
     justify-content: center;
@@ -364,6 +577,20 @@ h2 {
     text-align: center;
     padding: 20px;
     z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+}
+
+#alarmPopup.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.alarm-ring-circle {
+    font-size: 46px;
+    margin-bottom: 12px;
+    animation: pulseRing 1s infinite ease-in-out;
 }
 
 #alarmPopup h1 {
@@ -378,15 +605,21 @@ h2 {
 }
 
 #stopAlarmBtn {
-    max-width: 200px;
+    max-width: 210px;
     width: 100%;
-    padding: 12px;
+    padding: 13px;
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
     background: #e11d48;
     color: #ffffff;
     font-weight: bold;
-    font-size: 18px;
-    margin-top: 20px;
+    font-size: 17px;
+    margin-top: 22px;
     cursor: pointer;
+    box-shadow: 0 8px 22px rgba(225, 29, 72, 0.42);
+    transition: transform 0.16s ease;
+}
+
+#stopAlarmBtn:active {
+    transform: scale(0.95);
 }
