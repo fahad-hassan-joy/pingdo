@@ -8,30 +8,59 @@
 </head>
 <body>
 
-    <h2>PingDo</h2>
+    <header class="app-header">
+        <h2>PingDo</h2>
+        <p class="subtitle">Smart Schedule &amp; Custom Alarm</p>
+    </header>
 
-    <!-- Task input card with calendar and clock picker triggers -->
+    <!-- Main task creation card -->
     <div class="card">
-        <input type="text" id="taskTitle" placeholder="Enter task title...">
+        <input type="text" id="taskTitle" placeholder="What do you need to get done?">
 
         <div class="picker-row">
             <button type="button" class="picker-trigger" id="openCalendarBtn">
-                Calendar: <span id="selectedDateLabel">Pick date</span>
+                <span class="trigger-tag">Date</span>
+                <strong id="selectedDateLabel">Pick date</strong>
             </button>
             <button type="button" class="picker-trigger" id="openClockBtn">
-                Clock: <span id="selectedTimeLabel">Pick time</span>
+                <span class="trigger-tag">Time</span>
+                <strong id="selectedTimeLabel">Pick time</strong>
             </button>
         </div>
 
         <div class="tone-box">
-            <label for="ringtoneInput">Select Ringtone (Optional):</label>
+            <label for="presetToneSelect">Alarm Ringtone (12 Built-in + Custom):</label>
+            <div class="tone-select-row">
+                <select id="presetToneSelect">
+                    <option value="aurora">1. Aurora Chime</option>
+                    <option value="ocean">2. Ocean Wave Bell</option>
+                    <option value="sunrise">3. Morning Sunrise</option>
+                    <option value="crystal">4. Crystal Drops</option>
+                    <option value="classic">5. Classic Alarm Bell</option>
+                    <option value="marimba">6. Soft Marimba</option>
+                    <option value="radar">7. Digital Radar</option>
+                    <option value="zen">8. Zen Temple Gong</option>
+                    <option value="cascade">9. Sky Cascade</option>
+                    <option value="pulse">10. Cyber Pulse</option>
+                    <option value="harp">11. Gentle Harp</option>
+                    <option value="urgent">12. Urgent Alert</option>
+                    <option value="custom">Custom Uploaded Audio</option>
+                </select>
+                <button type="button" class="preview-btn" id="previewToneBtn">Test</button>
+            </div>
+
+            <label for="ringtoneInput" class="upload-label">Or Upload Your Own Audio:</label>
             <input type="file" id="ringtoneInput" accept="audio/*">
         </div>
 
-        <button type="button" id="addBtn">Add Task</button>
+        <button type="button" class="primary-cta" id="addBtn">+ Add Task</button>
     </div>
 
-    <!-- Task list container -->
+    <!-- Task list section -->
+    <div class="list-header">
+        <span>Your Tasks</span>
+        <span id="taskCounter">0 tasks</span>
+    </div>
     <div id="taskList"></div>
 
     <!-- Custom calendar picker modal -->
@@ -59,7 +88,7 @@
         <div class="modal-box">
             <div class="clock-readout">
                 <button type="button" class="time-tab active" id="hourTab">09</button>
-                <span>:</span>
+                <span class="colon">:</span>
                 <button type="button" class="time-tab" id="minuteTab">00</button>
                 <div class="ampm-toggle">
                     <button type="button" class="ampm-btn active" id="amBtn">AM</button>
@@ -82,7 +111,8 @@
 
     <!-- Full-screen alarm alert overlay -->
     <div id="alarmPopup">
-        <h1>&#9200; Task Reminder!</h1>
+        <div class="alarm-ring-circle">&#9200;</div>
+        <h1>Task Reminder!</h1>
         <p id="alarmTaskName"></p>
         <button type="button" id="stopAlarmBtn">Stop Alarm</button>
     </div>
