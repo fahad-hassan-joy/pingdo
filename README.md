@@ -29,6 +29,12 @@
 
 ---
 
+## 📸 Screenshots
+
+![pingdo Screenshot 1](<Screenshot of pingdo.png>)
+
+
+
 ## 🚀 Feature Highlights
 
 | Icon | Feature | Details |
