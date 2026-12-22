@@ -32,6 +32,11 @@ h2 {
     margin-bottom: 20px;
 }
 
+.datetime-row {
+    display: flex;
+    gap: 10px;
+}
+
 input, button {
     width: 100%;
     padding: 12px;
@@ -79,13 +84,42 @@ button:active {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     border-left: 5px solid #2dd4bf;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    transition: opacity 0.25s ease;
+}
+
+.task-item.completed {
+    opacity: 0.6;
+    border-left-color: #64748b;
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+/* Custom tick checkbox */
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    margin-top: 0;
+    accent-color: #2dd4bf;
+    cursor: pointer;
+    flex-shrink: 0;
 }
 
 .task-info h4 {
     margin-bottom: 4px;
     color: #f0fdfa;
+}
+
+.task-item.completed .task-info h4 {
+    text-decoration: line-through;
+    color: #94a3b8;
 }
 
 .task-info small {
