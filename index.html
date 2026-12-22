@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PingDo - Smart To-Do Alarm</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h2>PingDo</h2>
+
+    <!-- Input section for adding tasks and selecting ringtone -->
+    <div class="card">
+        <input type="text" id="taskTitle" placeholder="Enter task title...">
+        <input type="datetime-local" id="taskTime">
+        
+        <div class="tone-box">
+            <label for="ringtoneInput">Select Ringtone (Optional):</label>
+            <input type="file" id="ringtoneInput" accept="audio/*">
+        </div>
+
+        <button id="addBtn">Add Task</button>
+    </div>
+
+    <!-- Container to display saved tasks -->
+    <div id="taskList"></div>
+
+    <!-- Full-screen alarm alert overlay -->
+    <div id="alarmPopup">
+        <h1>&#9200; Task Reminder!</h1>
+        <p id="alarmTaskName"></p>
+        <button id="stopAlarmBtn">Stop Alarm</button>
+    </div>
+
+    <audio id="alarmAudio" loop></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
