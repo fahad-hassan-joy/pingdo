@@ -32,36 +32,35 @@ h2 {
     margin-bottom: 20px;
 }
 
-input, button {
+.card input,
+.card > button,
+.picker-trigger {
     width: 100%;
     padding: 12px;
     margin-top: 10px;
     border-radius: 8px;
-    border: 1px solid #2dd4bf;
     font-size: 15px;
 }
 
-input {
+.card input {
     background: #042f2e;
     color: #f0fdfa;
+    border: 1px solid #2dd4bf;
 }
 
-input::placeholder {
+.card input::placeholder {
     color: #99f6e4;
 }
 
-button {
+.card > button,
+.modal-actions button {
     background: linear-gradient(90deg, #0284c7, #0d9488);
     color: #ffffff;
     border: none;
     font-weight: bold;
     cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.15s ease;
-}
-
-button:active {
-    opacity: 0.85;
-    transform: scale(0.99);
+    padding: 12px;
+    border-radius: 8px;
 }
 
 .picker-row {
@@ -76,6 +75,7 @@ button:active {
     font-weight: 600;
     text-align: left;
     font-size: 13px;
+    cursor: pointer;
 }
 
 .picker-trigger span {
@@ -117,7 +117,6 @@ button:active {
 .task-checkbox {
     width: 20px;
     height: 20px;
-    margin-top: 0;
     accent-color: #2dd4bf;
     cursor: pointer;
     flex-shrink: 0;
@@ -145,8 +144,11 @@ button:active {
 .actions button {
     padding: 6px 10px;
     font-size: 12px;
-    margin-top: 0;
-    width: auto;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .cal-btn {
@@ -162,7 +164,7 @@ button:active {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(2, 20, 32, 0.86);
+    background: rgba(2, 20, 32, 0.88);
     justify-content: center;
     align-items: center;
     padding: 16px;
@@ -186,13 +188,20 @@ button:active {
     margin-bottom: 12px;
 }
 
-.nav-btn {
+.modal-header .nav-btn {
     width: 38px;
-    padding: 6px;
-    margin-top: 0;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: #0d9488;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-.weekdays, .calendar-grid {
+.weekdays,
+.calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 4px;
@@ -205,21 +214,24 @@ button:active {
     padding: 4px 0;
 }
 
-.day-btn {
+.calendar-grid .day-btn {
+    width: 100%;
     padding: 8px 0;
-    margin-top: 0;
-    background: rgba(15, 118, 110, 0.25);
+    border: none;
+    background: rgba(15, 118, 110, 0.28);
     color: #f0fdfa;
     border-radius: 8px;
     font-size: 13px;
+    cursor: pointer;
 }
 
-.day-btn.selected {
+.calendar-grid .day-btn.selected {
     background: #2dd4bf;
     color: #042f2e;
+    font-weight: bold;
 }
 
-.day-btn.empty {
+.calendar-grid .day-btn.empty {
     background: transparent;
     pointer-events: none;
 }
@@ -233,16 +245,19 @@ button:active {
     margin-bottom: 14px;
 }
 
-.time-tab {
+.clock-readout .time-tab {
     width: 64px;
     padding: 8px;
-    margin-top: 0;
+    border: none;
+    border-radius: 8px;
     font-size: 22px;
+    font-weight: bold;
     background: #042f2e;
     color: #99f6e4;
+    cursor: pointer;
 }
 
-.time-tab.active {
+.clock-readout .time-tab.active {
     background: #0d9488;
     color: #ffffff;
 }
@@ -253,15 +268,19 @@ button:active {
     gap: 4px;
 }
 
-.ampm-btn {
+.ampm-toggle .ampm-btn {
     width: 48px;
     padding: 4px;
-    margin-top: 0;
+    border: none;
+    border-radius: 6px;
     font-size: 11px;
+    font-weight: bold;
     background: #042f2e;
+    color: #ffffff;
+    cursor: pointer;
 }
 
-.ampm-btn.active {
+.ampm-toggle .ampm-btn.active {
     background: #0284c7;
 }
 
@@ -321,9 +340,14 @@ button:active {
 .modal-actions {
     display: flex;
     gap: 8px;
+    margin-top: 12px;
 }
 
-.secondary-btn {
+.modal-actions button {
+    flex: 1;
+}
+
+.modal-actions .secondary-btn {
     background: #334155;
 }
 
@@ -355,7 +379,14 @@ button:active {
 
 #stopAlarmBtn {
     max-width: 200px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
     background: #e11d48;
+    color: #ffffff;
+    font-weight: bold;
     font-size: 18px;
     margin-top: 20px;
+    cursor: pointer;
 }
