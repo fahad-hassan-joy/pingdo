@@ -10,10 +10,14 @@
 
     <h2>PingDo</h2>
 
-    <!-- Input section for adding tasks and selecting ringtone -->
+    <!-- Input section for adding tasks, date, time, and ringtone -->
     <div class="card">
         <input type="text" id="taskTitle" placeholder="Enter task title...">
-        <input type="datetime-local" id="taskTime">
+        
+        <div class="datetime-row">
+            <input type="date" id="taskDate">
+            <input type="time" id="taskTime">
+        </div>
         
         <div class="tone-box">
             <label for="ringtoneInput">Select Ringtone (Optional):</label>
