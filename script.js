@@ -26,49 +26,80 @@ ringtoneInput.addEventListener('change', function(e) {
     }
 });
 
-// Add a new task to the list
+// Add a new task with user-selected date and time
 addBtn.addEventListener('click', function() {
     const title = document.getElementById('taskTitle').value.trim();
+    const date = document.getElementById('taskDate').value;
     const time = document.getElementById('taskTime').value;
 
-    if (!title || !time) {
-        alert("Please enter both task title and time!");
+    if (!title || !date || !time) {
+        alert("Please enter task title, date, and time!");
         return;
     }
 
     const task = {
         id: Date.now(),
         title: title,
+        date: date,
         time: time,
+        completed: false,
         triggered: false
     };
 
     tasks.push(task);
     saveAndRender();
 
-    // Clear input fields
+    // Reset title and time inputs
     document.getElementById('taskTitle').value = '';
     document.getElementById('taskTime').value = '';
 });
 
-// Save tasks to localStorage and update the UI
+// Toggle task completion tick mark
+function toggleComplete(id) {
+    tasks = tasks.map(task => {
+        if (task.id === id) {
+            return { ...task, completed: !task.completed };
+        }
+        return task;
+    });
+    saveAndRender();
+}
+
+// Format date and time into readable display text
+function formatDateTime(dateStr, timeStr) {
+    const dateObj = new Date(`${dateStr}T${timeStr}`);
+    return dateObj.toLocaleString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+    });
+}
+
+// Save tasks to localStorage and render the task list
 function saveAndRender() {
     localStorage.setItem('myTasks', JSON.stringify(tasks));
     const list = document.getElementById('taskList');
     list.innerHTML = '';
 
     tasks.forEach(task => {
-        const dateObj = new Date(task.time);
-        const formattedTime = dateObj.toLocaleString('en-GB', {
-            dateStyle: 'medium',
-            timeStyle: 'short'
-        });
+        const formattedDateTime = formatDateTime(task.date, task.time);
 
         list.innerHTML += `
-            <div class="task-item">
-                <div class="task-info">
-                    <h4>${task.title}</h4>
-                    <small>${formattedTime}</small>
+            <div class="task-item ${task.completed ? 'completed' : ''}">
+                <div class="task-left">
+                    <input 
+                        type="checkbox" 
+                        class="task-checkbox" 
+                        ${task.completed ? 'checked' : ''} 
+                        onchange="toggleComplete(${task.id})"
+                    >
+                    <div class="task-info">
+                        <h4>${task.title}</h4>
+                        <small>${formattedDateTime}</small>
+                    </div>
                 </div>
                 <div class="actions">
                     <button class="cal-btn" onclick="exportToCalendar(${task.id})">Calendar</button>
@@ -90,10 +121,13 @@ function exportToCalendar(id) {
     const task = tasks.find(t => t.id === id);
     if (!task) return;
 
-    const start = new Date(task.time).toISOString().replace(/-|:|\.\d+/g, '');
-    const end = new Date(new Date(task.time).getTime() + 30 * 60000).toISOString().replace(/-|:|\.\d+/g, '');
+    const startDate = new Date(`${task.date}T${task.time}`);
+    const endDate = new Date(startDate.getTime() + 30 * 60000);
 
-    const icsContent = 
+    const start = startDate.toISOString().replace(/-|:|\.\d+/g, '');
+    const end = endDate.toISOString().replace(/-|:|\.\d+/g, '');
+
+    const icsContent =
 `BEGIN:VCALENDAR
 VERSION:2.0
 BEGIN:VEVENT
@@ -115,12 +149,12 @@ END:VCALENDAR`;
     link.click();
 }
 
-// Check every second if any task time matches the current time
+// Check every second if any incomplete task matches current date and time
 setInterval(() => {
     const now = new Date();
     tasks.forEach(task => {
-        const taskTime = new Date(task.time);
-        if (!task.triggered && now >= taskTime && (now - taskTime) < 60000) {
+        const taskTime = new Date(`${task.date}T${task.time}`);
+        if (!task.completed && !task.triggered && now >= taskTime && (now - taskTime) < 60000) {
             task.triggered = true;
             saveAndRender();
             triggerAlarm(task.title);
