@@ -13,6 +13,8 @@ const presetToneSelect = document.getElementById('presetToneSelect');
 const previewToneBtn = document.getElementById('previewToneBtn');
 const alarmPopup = document.getElementById('alarmPopup');
 const themeToggleBtn = document.getElementById('themeToggleBtn');
+const exportPdfBtn = document.getElementById('exportPdfBtn');
+const printSheet = document.getElementById('printSheet');
 
 // Apply saved theme (Ocean Dark vs Light Mint/White)
 function applyTheme(theme) {
@@ -433,6 +435,76 @@ function formatDateTime(dateStr, timeStr) {
     });
 }
 
+function getVisibleTasks() {
+    return tasks.filter(task => {
+        if (activeFilter === 'active') return !task.completed;
+        if (activeFilter === 'done') return task.completed;
+        return true;
+    });
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// Export filtered task list to PDF via clean print layout
+exportPdfBtn.addEventListener('click', () => {
+    const exportList = getVisibleTasks();
+    if (exportList.length === 0) {
+        alert('No tasks available to export in this view!');
+        return;
+    }
+
+    const generatedAt = new Date().toLocaleString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+    });
+
+    const rowsHtml = exportList.map((task, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td class="${task.completed ? 'pdf-done' : ''}">${escapeHtml(task.title)}</td>
+            <td>${formatDateTime(task.date, task.time)}</td>
+            <td>${escapeHtml(task.tone || 'aurora')}</td>
+            <td>${task.completed ? 'Done' : 'Pending'}</td>
+        </tr>
+    `).join('');
+
+    printSheet.innerHTML = `
+        <div class="pdf-header">
+            <div>
+                <h1>PingDo — Task Schedule</h1>
+                <p>Filter: ${activeFilter.toUpperCase()} (${exportList.length} ${exportList.length === 1 ? 'task' : 'tasks'})</p>
+            </div>
+            <div class="pdf-meta">
+                Generated: ${generatedAt}
+            </div>
+        </div>
+        <table class="pdf-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Task Title</th>
+                    <th>Date &amp; Time</th>
+                    <th>Ringtone</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${rowsHtml}
+            </tbody>
+        </table>
+    `;
+
+    window.print();
+});
+
 function saveAndRender() {
     localStorage.setItem('myTasks', JSON.stringify(tasks));
     const list = document.getElementById('taskList');
@@ -442,11 +514,7 @@ function saveAndRender() {
     const doneCount = tasks.filter(t => t.completed).length;
     counter.textContent = `${doneCount}/${tasks.length} done`;
 
-    const visibleTasks = tasks.filter(task => {
-        if (activeFilter === 'active') return !task.completed;
-        if (activeFilter === 'done') return task.completed;
-        return true;
-    });
+    const visibleTasks = getVisibleTasks();
 
     visibleTasks.forEach(task => {
         list.innerHTML += `
@@ -459,9 +527,9 @@ function saveAndRender() {
                         onchange="toggleComplete(${task.id})"
                     >
                     <div class="task-info">
-                        <h4>${task.title}</h4>
+                        <h4>${escapeHtml(task.title)}</h4>
                         <small>${formatDateTime(task.date, task.time)}</small>
-                        <span class="tone-pill">${task.tone || 'aurora'}</span>
+                        <span class="tone-pill">${escapeHtml(task.tone || 'aurora')}</span>
                     </div>
                 </div>
                 <div class="actions">
