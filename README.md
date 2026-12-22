@@ -24,7 +24,7 @@
 
 ## ✨ Why PingDo?
 
-Most to-do apps whisper when you need a wake-up call. **PingDo** pairs a buttery-smooth **Daily UI #042**-inspired interface with custom calendar &amp; analog clock pickers, **12 offline synthesized ringtones**, full-screen looping reminders, and one-tap `.ics` calendar export — with instant switching between **Ocean Dark** and **Light Mint / White**.
+Most to-do apps whisper when you need a wake-up call. **PingDo** pairs a buttery-smooth **Daily UI #042**-inspired interface with custom calendar &amp; analog clock pickers, **12 offline synthesized ringtones**, full screen looping reminders, and one-tap `.ics` calendar export — with instant switching between **Ocean Dark** and **Light Mint / White**.
 
 ---
 
