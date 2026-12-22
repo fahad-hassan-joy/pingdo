@@ -5,42 +5,47 @@
   <h1>PingDo</h1>
 
   <p>
-    <strong>Smart To-Do • Custom Calendar &amp; Analog Clock Pickers • 12 Offline Ringtones</strong><br />
-    <em>Never miss a moment — ping it, ring it, get it done.</em>
+    <strong>Tactile Task &amp; Alarm Studio • Bento UI • 12 Offline Ringtones • PWA Ready</strong><br />
+    <em>Plan with precision, snooze when needed, export anywhere.</em>
   </p>
 
   <p>
     <a href="https://fahad-hassan-joy.github.io/pingdo/">
       <img src="https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" />
     </a>
-    <img src="https://img.shields.io/badge/Themes-Ocean%20Dark%20%7C%20Light%20Mint-14b8a6?style=for-the-badge" alt="Themes" />
-    <img src="https://img.shields.io/badge/Audio-Web%20Audio%20API-0284c7?style=for-the-badge" alt="Web Audio API" />
-    <img src="https://img.shields.io/badge/Storage-LocalStorage-0f766e?style=for-the-badge" alt="LocalStorage" />
+    <img src="https://img.shields.io/badge/UI-Tactile%20Bento-14b8a6?style=for-the-badge" alt="UI" />
+    <img src="https://img.shields.io/badge/Themes-Ocean%20Deep%20%7C%20Light%20Mint-0284c7?style=for-the-badge" alt="Themes" />
+    <img src="https://img.shields.io/badge/Audio-Web%20Audio%20API-0f766e?style=for-the-badge" alt="Audio" />
+    <img src="https://img.shields.io/badge/PWA-Offline%20Ready-065f46?style=for-the-badge" alt="PWA" />
   </p>
 
 </div>
 
 ---
 
-## ✨ Why PingDo?
+## ✨ What Is PingDo?
 
-Most to-do apps whisper when you need a wake-up call. **PingDo** pairs a buttery-smooth **Daily UI #042**-inspired interface with custom calendar &amp; analog clock pickers, **12 offline synthesized ringtones**, full screen looping reminders, and one-tap `.ics` calendar export with instant switching between **Ocean Dark** and **Light Mint / White**.
+**PingDo** is a zero-backend task scheduler and alarm studio built with HTML, CSS, and vanilla JavaScript. It combines a **tactile bento interface**, custom date/analog-clock pickers, **12 offline synthesized ringtones**, **snooze &amp; recurring alarms**, **JSON backup/restore**, **Google Calendar + `.ics` sync**, and **print-ready PDF export**.
 
 ---
 
-## 🚀 Key Features
+## 🚀 Feature Highlights
 
-| Icon | Feature | What It Does |
+| Icon | Feature | Details |
 | :---: | :--- | :--- |
-| 🗓️ | **Custom Calendar Picker** | Pick any date (including next year &amp; beyond) in a smooth modal grid. |
-| 🕰️ | **Analog Clock Picker** | Select hours, minutes, and `AM/PM` on an interactive dial with animated hands. |
-| 🔔 | **12 Built-in Ringtones** | Offline Web Audio tones (*Aurora Chime, Ocean Wave Bell, Morning Sunrise, Crystal Drops, Classic Alarm Bell, Soft Marimba, Digital Radar, Zen Temple Gong, Sky Cascade, Cyber Pulse, Gentle Harp, Urgent Alert*) + **Test** preview. |
-| 🎵 | **Custom Audio Upload** | Upload your own audio file and persist it alongside per-task tone choices. |
-| 🚨 | **Full-Screen Alarm Overlay** | Pulsing alert screen that loops until you explicitly tap **Stop Alarm**. |
-| ☑️ | **Tick Marks &amp; Filters** | Check off completed tasks with strikethrough styling and filter by `All`, `Active`, or `Done`. |
-| 📆 | **Phone Calendar Export** | Generates downloadable `.ics` events for native calendar apps. |
-| 🎨 | **Dual Theme Switcher** | Toggle between **Ocean Dark (Green-Blue)** and **Light Mint / White** (`localStorage`-saved). |
-| 📱 | **APK-Ready Web Build** | Zero backend dependencies — lightweight enough to wrap for Android devices. |
+| ⭕ | **Progress Ring &amp; Search** | Live SVG completion ring, `All / Active / Done` filters, instant search, and **Clear Done**. |
+| 🗓️ | **Custom Calendar Modal** | Month/year navigation for selecting any date without relying on native inputs. |
+| 🕰️ | **Analog Clock Dial** | Interactive hour, minute, and `AM/PM` selection with animated hands. |
+| 🔁 | **Repeat &amp; Priorities** | `Once`, `Daily`, `Weekdays`, and `Weekly` schedules paired with `Low`, `Med`, and `High` tags. |
+| ✏️ | **Edit &amp; Reorder** | Update any saved task in-place or shift items up and down (`↑` / `↓`). |
+| 🔔 | **12 Built-in Ringtones** | Offline Web Audio tones (*Aurora Chime, Ocean Wave Bell, Morning Sunrise, Crystal Drops, Classic Alarm Bell, Soft Marimba, Digital Radar, Zen Temple Gong, Sky Cascade, Cyber Pulse, Gentle Harp, Urgent Alert*) + **Test** preview &amp; volume slider. |
+| 🎵 | **Custom Audio Upload** | Upload your own audio file (`MP3` / `OGG` / `WAV`) for alarm playback. |
+| ⏰ | **Snooze &amp; Notifications** | Full-screen looping alert overlay with **Snooze 5m / 10m** and optional browser notifications. |
+| 📅 | **Calendar Sync** | One-tap **Google Calendar** web link and downloadable **`.ics`** event files. |
+| 📄 | **PDF Export** | Clean `@media print` schedule sheet respecting your active filter. |
+| 💾 | **JSON Backup &amp; Restore** | Export and re-import your full task list anytime. |
+| 🎨 | **Dual Themes** | Switch smoothly between **Ocean Deep** and **Light Mint** (`localStorage`-persisted). |
+| 📲 | **PWA &amp; APK Friendly** | Includes `manifest.json` and `sw.js` for home-screen install and Android WebView wrappers. |
 
 ---
 
@@ -48,8 +53,10 @@ Most to-do apps whisper when you need a wake-up call. **PingDo** pairs a buttery
 
 ```text
 pingdo/
-├── 📄 index.html      # Layout, modals, filters & alarm overlay
-├── 🎨 style.css       # Dual themes, glassmorphism & smooth transitions
-├── ⚙️ script.js       # Calendar/clock pickers, 12-tone synth, .ics & storage
-├── 🧩 icon.svg        # Brand mark & app icon
+├── 📄 index.html      # Bento composer, modals, alarm overlay & print sheet
+├── 🎨 style.css       # Theme tokens, tactile shadows & smooth transitions
+├── ⚙️ script.js       # Pickers, 12-tone synth, snooze, PDF, JSON & alarms
+├── 🧩 manifest.json   # PWA metadata & display configuration
+├── 🛡️ sw.js           # Offline asset caching service worker
+├── 🖼️ icon.svg        # App icon & favicon
 └── 📘 README.md       # Project documentation
