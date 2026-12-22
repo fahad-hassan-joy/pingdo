@@ -1,11 +1,135 @@
-// Load saved tasks and custom ringtone from localStorage
+// Load saved tasks and audio settings from localStorage
 let tasks = JSON.parse(localStorage.getItem('myTasks')) || [];
 let customToneUrl = localStorage.getItem('customTone') || '';
+let activePreset = localStorage.getItem('pingdoPresetTone') || 'aurora';
 
 const alarmAudio = document.getElementById('alarmAudio');
 const addBtn = document.getElementById('addBtn');
 const stopAlarmBtn = document.getElementById('stopAlarmBtn');
 const ringtoneInput = document.getElementById('ringtoneInput');
+const presetToneSelect = document.getElementById('presetToneSelect');
+const previewToneBtn = document.getElementById('previewToneBtn');
+const alarmPopup = document.getElementById('alarmPopup');
+
+// 12 built-in synthesized ringtone patterns (notes in Hz + waveform + tempo)
+const BUILTIN_TONES = {
+    aurora:  { wave: 'sine',     notes: [523.25, 659.25, 783.99, 1046.5], step: 0.16, repeat: 1500 },
+    ocean:   { wave: 'sine',     notes: [392.00, 493.88, 587.33, 739.99], step: 0.22, repeat: 1700 },
+    sunrise: { wave: 'triangle', notes: [440.00, 554.37, 659.25, 880.00], step: 0.18, repeat: 1500 },
+    crystal: { wave: 'sine',     notes: [1046.5, 1318.5, 1567.98],        step: 0.13, repeat: 1300 },
+    classic: { wave: 'triangle', notes: [880.00, 698.46, 880.00, 698.46], step: 0.14, repeat: 1200 },
+    marimba: { wave: 'sine',     notes: [587.33, 739.99, 880.00, 739.99], step: 0.15, repeat: 1400 },
+    radar:   { wave: 'square',   notes: [987.77, 987.77, 1318.51],        step: 0.12, repeat: 1200 },
+    zen:     { wave: 'sine',     notes: [329.63, 493.88, 659.25],         step: 0.30, repeat: 2000 },
+    cascade: { wave: 'triangle', notes: [523.25, 587.33, 659.25, 783.99, 987.77], step: 0.12, repeat: 1500 },
+    pulse:   { wave: 'sawtooth', notes: [659.25, 880.00, 659.25, 1174.66], step: 0.13, repeat: 1300 },
+    harp:    { wave: 'triangle', notes: [440.00, 523.25, 659.25, 783.99], step: 0.17, repeat: 1600 },
+    urgent:  { wave: 'square',   notes: [1046.5, 783.99, 1046.5, 783.99], step: 0.11, repeat: 1000 }
+};
+
+let audioCtx = null;
+let presetTimer = null;
+
+presetToneSelect.value = activePreset;
+
+function getAudioContext() {
+    if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+    }
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+    return audioCtx;
+}
+
+function playToneOnce(toneKey) {
+    const tone = BUILTIN_TONES[toneKey] || BUILTIN_TONES.aurora;
+    const ctx = getAudioContext();
+    const start = ctx.currentTime;
+
+    tone.notes.forEach((freq, idx) => {
+        const t0 = start + idx * tone.step;
+        const t1 = t0 + tone.step * 0.9;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = tone.wave;
+        osc.frequency.setValueAtTime(freq, t0);
+
+        gain.gain.setValueAtTime(0.001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.16, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t1);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(t0);
+        osc.stop(t1 + 0.01);
+    });
+}
+
+function startToneLoop(toneKey) {
+    stopToneLoop();
+    const tone = BUILTIN_TONES[toneKey] || BUILTIN_TONES.aurora;
+    playToneOnce(toneKey);
+    presetTimer = setInterval(() => playToneOnce(toneKey), tone.repeat);
+}
+
+function stopToneLoop() {
+    if (presetTimer) {
+        clearInterval(presetTimer);
+        presetTimer = null;
+    }
+}
+
+presetToneSelect.addEventListener('change', function() {
+    activePreset = this.value;
+    localStorage.setItem('pingdoPresetTone', activePreset);
+    previewSelectedTone();
+});
+
+previewToneBtn.addEventListener('click', previewSelectedTone);
+
+function previewSelectedTone() {
+    alarmAudio.pause();
+    alarmAudio.currentTime = 0;
+    stopToneLoop();
+
+    if (activePreset === 'custom') {
+        if (!customToneUrl) {
+            alert('Please upload an audio file first!');
+            return;
+        }
+        alarmAudio.src = customToneUrl;
+        alarmAudio.play().catch(() => {});
+        setTimeout(() => {
+            alarmAudio.pause();
+            alarmAudio.currentTime = 0;
+        }, 2000);
+        return;
+    }
+
+    playToneOnce(activePreset);
+}
+
+ringtoneInput.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        customToneUrl = event.target.result;
+        localStorage.setItem('customTone', customToneUrl);
+        activePreset = 'custom';
+        localStorage.setItem('pingdoPresetTone', 'custom');
+        presetToneSelect.value = 'custom';
+        alarmAudio.src = customToneUrl;
+        alert('Custom ringtone saved!');
+    };
+    reader.readAsDataURL(file);
+});
 
 // Calendar picker state
 const calendarModal = document.getElementById('calendarModal');
@@ -21,7 +145,6 @@ let tempDate = null;
 
 // Artificial analog clock state
 const clockModal = document.getElementById('clockModal');
-const clockFace = document.getElementById('clockFace');
 const clockNumbers = document.getElementById('clockNumbers');
 const clockHand = document.getElementById('clockHand');
 const hourTab = document.getElementById('hourTab');
@@ -30,17 +153,12 @@ const amBtn = document.getElementById('amBtn');
 const pmBtn = document.getElementById('pmBtn');
 const selectedTimeLabel = document.getElementById('selectedTimeLabel');
 
-let clockMode = 'hour'; // 'hour' or 'minute'
+let clockMode = 'hour';
 let tempHour12 = 9;
 let tempMinute = 0;
 let tempPeriod = 'AM';
 let pickedTime24 = null;
 
-// Fallback alarm sound
-const defaultBeep = "https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg";
-alarmAudio.src = customToneUrl || defaultBeep;
-
-// Parse YYYY-MM-DD and HH:MM safely into local Date
 function parseTaskDate(dateStr, timeStr) {
     if (!dateStr || !timeStr) return null;
     const [y, m, d] = dateStr.split('-').map(Number);
@@ -69,7 +187,7 @@ document.getElementById('openCalendarBtn').addEventListener('click', () => {
     viewYear = tempDate.getFullYear();
     viewMonth = tempDate.getMonth();
     renderCalendar();
-    calendarModal.style.display = 'flex';
+    calendarModal.classList.add('open');
 });
 
 document.getElementById('prevMonthBtn').addEventListener('click', () => {
@@ -91,7 +209,7 @@ document.getElementById('nextMonthBtn').addEventListener('click', () => {
 });
 
 document.getElementById('closeCalendarBtn').addEventListener('click', () => {
-    calendarModal.style.display = 'none';
+    calendarModal.classList.remove('open');
 });
 
 document.getElementById('confirmDateBtn').addEventListener('click', () => {
@@ -101,7 +219,7 @@ document.getElementById('confirmDateBtn').addEventListener('click', () => {
         month: 'short',
         year: 'numeric'
     });
-    calendarModal.style.display = 'none';
+    calendarModal.classList.remove('open');
 });
 
 function renderCalendar() {
@@ -151,7 +269,7 @@ document.getElementById('openClockBtn').addEventListener('click', () => {
     clockMode = 'hour';
     syncClockTabs();
     renderClockDial();
-    clockModal.style.display = 'flex';
+    clockModal.classList.add('open');
 });
 
 hourTab.addEventListener('click', () => {
@@ -177,13 +295,13 @@ pmBtn.addEventListener('click', () => {
 });
 
 document.getElementById('closeClockBtn').addEventListener('click', () => {
-    clockModal.style.display = 'none';
+    clockModal.classList.remove('open');
 });
 
 document.getElementById('confirmTimeBtn').addEventListener('click', () => {
     pickedTime24 = to24Hour(tempHour12, tempMinute, tempPeriod);
     selectedTimeLabel.textContent = `${String(tempHour12).padStart(2, '0')}:${String(tempMinute).padStart(2, '0')} ${tempPeriod}`;
-    clockModal.style.display = 'none';
+    clockModal.classList.remove('open');
 });
 
 function syncClockTabs() {
@@ -244,21 +362,6 @@ function renderClockDial() {
     }
 }
 
-// Ringtone upload handler
-ringtoneInput.addEventListener('change', function(e) {
-    const file = e.target.files[0];
-    if (file) {
-        const reader = new FileReader();
-        reader.onload = function(event) {
-            customToneUrl = event.target.result;
-            localStorage.setItem('customTone', customToneUrl);
-            alarmAudio.src = customToneUrl;
-            alert("Custom ringtone saved!");
-        };
-        reader.readAsDataURL(file);
-    }
-});
-
 // Add task
 addBtn.addEventListener('click', function() {
     const title = document.getElementById('taskTitle').value.trim();
@@ -266,7 +369,7 @@ addBtn.addEventListener('click', function() {
     const timeStr = pickedTime24 || '';
 
     if (!title || !dateStr || !timeStr) {
-        alert("Please enter title, pick a date from calendar, and set time on the clock!");
+        alert('Please enter title, pick a date, and set time on the clock!');
         return;
     }
 
@@ -275,6 +378,7 @@ addBtn.addEventListener('click', function() {
         title,
         date: dateStr,
         time: timeStr,
+        tone: activePreset,
         completed: false,
         triggered: false
     });
@@ -290,7 +394,7 @@ function toggleComplete(id) {
 
 function formatDateTime(dateStr, timeStr) {
     const dt = parseTaskDate(dateStr, timeStr);
-    if (!dt) return "Check date/time";
+    if (!dt) return 'Check date/time';
     return dt.toLocaleString('en-GB', {
         day: '2-digit',
         month: 'short',
@@ -304,7 +408,9 @@ function formatDateTime(dateStr, timeStr) {
 function saveAndRender() {
     localStorage.setItem('myTasks', JSON.stringify(tasks));
     const list = document.getElementById('taskList');
+    const counter = document.getElementById('taskCounter');
     list.innerHTML = '';
+    counter.textContent = `${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'}`;
 
     tasks.forEach(task => {
         list.innerHTML += `
@@ -341,7 +447,7 @@ function exportToCalendar(id) {
 
     const startDate = parseTaskDate(task.date, task.time);
     if (!startDate) {
-        alert("Invalid date or time for calendar export!");
+        alert('Invalid date or time for calendar export!');
         return;
     }
 
@@ -379,21 +485,28 @@ setInterval(() => {
         if (!task.completed && !task.triggered && now >= taskTime && (now - taskTime) < 60000) {
             task.triggered = true;
             saveAndRender();
-            triggerAlarm(task.title);
+            triggerAlarm(task.title, task.tone || activePreset);
         }
     });
 }, 1000);
 
-function triggerAlarm(title) {
+function triggerAlarm(title, toneKey) {
     document.getElementById('alarmTaskName').innerText = title;
-    document.getElementById('alarmPopup').style.display = 'flex';
-    alarmAudio.play().catch(err => console.log("Audio blocked until user interaction:", err));
+    alarmPopup.classList.add('open');
+
+    if (toneKey === 'custom' && customToneUrl) {
+        alarmAudio.src = customToneUrl;
+        alarmAudio.play().catch(err => console.log('Audio blocked:', err));
+    } else {
+        startToneLoop(toneKey);
+    }
 }
 
 stopAlarmBtn.addEventListener('click', function() {
     alarmAudio.pause();
     alarmAudio.currentTime = 0;
-    document.getElementById('alarmPopup').style.display = 'none';
+    stopToneLoop();
+    alarmPopup.classList.remove('open');
 });
 
 saveAndRender();
