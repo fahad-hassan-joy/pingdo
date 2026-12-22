@@ -63,10 +63,13 @@
         <button type="button" class="primary-cta" id="addBtn">+ Add Task</button>
     </div>
 
-    <!-- Task list header and filter pills -->
+    <!-- Task list header, PDF export button, and filter pills -->
     <div class="list-header">
         <span>Your Tasks</span>
-        <span id="taskCounter">0/0 done</span>
+        <div class="list-header-actions">
+            <span id="taskCounter">0/0 done</span>
+            <button type="button" class="pdf-export-btn" id="exportPdfBtn">Export PDF</button>
+        </div>
     </div>
 
     <div class="filter-bar" id="filterBar">
@@ -76,6 +79,9 @@
     </div>
 
     <div id="taskList"></div>
+
+    <!-- Printable PDF sheet (visible only when exporting/printing PDF) -->
+    <section id="printSheet" class="print-only" aria-hidden="true"></section>
 
     <!-- Custom calendar picker modal -->
     <div class="modal-backdrop" id="calendarModal">
