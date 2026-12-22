@@ -9,8 +9,15 @@
 <body>
 
     <header class="app-header">
-        <h2>PingDo</h2>
-        <p class="subtitle">Smart Schedule &amp; Custom Alarm</p>
+        <div class="header-top">
+            <div>
+                <h2>PingDo</h2>
+                <p class="subtitle">Smart Schedule &amp; Custom Alarm</p>
+            </div>
+            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch theme">
+                Light Mint
+            </button>
+        </div>
     </header>
 
     <!-- Main task creation card -->
@@ -56,11 +63,18 @@
         <button type="button" class="primary-cta" id="addBtn">+ Add Task</button>
     </div>
 
-    <!-- Task list section -->
+    <!-- Task list header and filter pills -->
     <div class="list-header">
         <span>Your Tasks</span>
-        <span id="taskCounter">0 tasks</span>
+        <span id="taskCounter">0/0 done</span>
     </div>
+
+    <div class="filter-bar" id="filterBar">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">Active</button>
+        <button type="button" class="filter-btn" data-filter="done">Done</button>
+    </div>
+
     <div id="taskList"></div>
 
     <!-- Custom calendar picker modal -->
