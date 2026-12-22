@@ -22,19 +22,14 @@ h2 {
     letter-spacing: 0.5px;
 }
 
-/* Form card styling */
+/* Main form card */
 .card {
-    background: rgba(8, 47, 73, 0.85);
+    background: rgba(8, 47, 73, 0.88);
     padding: 15px;
     border-radius: 12px;
     border: 1px solid rgba(45, 212, 191, 0.35);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     margin-bottom: 20px;
-}
-
-.datetime-row {
-    display: flex;
-    gap: 10px;
 }
 
 input, button {
@@ -69,15 +64,33 @@ button:active {
     transform: scale(0.99);
 }
 
+.picker-row {
+    display: flex;
+    gap: 10px;
+}
+
+.picker-trigger {
+    background: #042f2e;
+    border: 1px solid #2dd4bf;
+    color: #99f6e4;
+    font-weight: 600;
+    text-align: left;
+    font-size: 13px;
+}
+
+.picker-trigger span {
+    color: #ffffff;
+}
+
 .tone-box {
     font-size: 14px;
     color: #99f6e4;
     margin-top: 10px;
 }
 
-/* Task list item styling */
+/* Task list items */
 .task-item {
-    background: rgba(7, 45, 62, 0.9);
+    background: rgba(7, 45, 62, 0.92);
     padding: 12px;
     border-radius: 10px;
     margin-bottom: 10px;
@@ -87,7 +100,6 @@ button:active {
     gap: 10px;
     border-left: 5px solid #2dd4bf;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
-    transition: opacity 0.25s ease;
 }
 
 .task-item.completed {
@@ -102,7 +114,6 @@ button:active {
     flex: 1;
 }
 
-/* Custom tick checkbox */
 .task-checkbox {
     width: 20px;
     height: 20px;
@@ -146,14 +157,181 @@ button:active {
     background: #be123c;
 }
 
-/* Alarm popup modal */
+/* Modal shared styles */
+.modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 20, 32, 0.86);
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 900;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 340px;
+    background: #06283d;
+    border: 1px solid #2dd4bf;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.nav-btn {
+    width: 38px;
+    padding: 6px;
+    margin-top: 0;
+}
+
+.weekdays, .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+
+.weekdays span {
+    font-size: 12px;
+    color: #5eead4;
+    padding: 4px 0;
+}
+
+.day-btn {
+    padding: 8px 0;
+    margin-top: 0;
+    background: rgba(15, 118, 110, 0.25);
+    color: #f0fdfa;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.day-btn.selected {
+    background: #2dd4bf;
+    color: #042f2e;
+}
+
+.day-btn.empty {
+    background: transparent;
+    pointer-events: none;
+}
+
+/* Artificial analog clock */
+.clock-readout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.time-tab {
+    width: 64px;
+    padding: 8px;
+    margin-top: 0;
+    font-size: 22px;
+    background: #042f2e;
+    color: #99f6e4;
+}
+
+.time-tab.active {
+    background: #0d9488;
+    color: #ffffff;
+}
+
+.ampm-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ampm-btn {
+    width: 48px;
+    padding: 4px;
+    margin-top: 0;
+    font-size: 11px;
+    background: #042f2e;
+}
+
+.ampm-btn.active {
+    background: #0284c7;
+}
+
+.clock-face {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #042f2e;
+    border: 2px solid #2dd4bf;
+}
+
+.clock-center {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #5eead4;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+.clock-hand {
+    position: absolute;
+    width: 3px;
+    height: 78px;
+    background: #2dd4bf;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(0deg);
+    z-index: 2;
+}
+
+.clock-num {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 13px;
+    color: #e6fffa;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+}
+
+.clock-num.active {
+    background: #0d9488;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.secondary-btn {
+    background: #334155;
+}
+
+/* Alarm popup */
 #alarmPopup {
     display: none;
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background: rgba(4, 30, 44, 0.94);
     color: #f0fdfa;
     flex-direction: column;
