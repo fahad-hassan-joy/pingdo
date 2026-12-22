@@ -33,6 +33,7 @@
 
 ![pingdo Screenshot 1](<Screenshot of pingdo.png>)
 ![pingdo Screenshot 2](<Screenshot of pingdo (2).png>)
+![pingdo Screenshot 3](<Screenshot of pingdo (3).png>)
 
 
 
