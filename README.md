@@ -32,6 +32,7 @@
 ## 📸 Screenshots
 
 ![pingdo Screenshot 1](<Screenshot of pingdo.png>)
+![pingdo Screenshot 2](<Screenshot of pingdo (2).png>)
 
 
 
