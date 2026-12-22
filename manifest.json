@@ -1,0 +1,15 @@
+{
+  "name": "PingDo - Smart To-Do & Alarm",
+  "short_name": "PingDo",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#061c26",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
