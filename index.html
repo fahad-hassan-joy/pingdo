@@ -3,87 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PingDo - Smart To-Do Alarm</title>
+    <meta name="theme-color" content="#0d9488">
+    <title>PingDo - Tactile Task &amp; Alarm Studio</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="app-header">
-        <div class="header-top">
-            <div>
-                <h2>PingDo</h2>
-                <p class="subtitle">Smart Schedule &amp; Custom Alarm</p>
-            </div>
-            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch theme">
-                Light Mint
-            </button>
-        </div>
-    </header>
-
-    <!-- Main task creation card -->
-    <div class="card">
-        <input type="text" id="taskTitle" placeholder="What do you need to get done?">
-
-        <div class="picker-row">
-            <button type="button" class="picker-trigger" id="openCalendarBtn">
-                <span class="trigger-tag">Date</span>
-                <strong id="selectedDateLabel">Pick date</strong>
-            </button>
-            <button type="button" class="picker-trigger" id="openClockBtn">
-                <span class="trigger-tag">Time</span>
-                <strong id="selectedTimeLabel">Pick time</strong>
-            </button>
-        </div>
-
-        <div class="tone-box">
-            <label for="presetToneSelect">Alarm Ringtone (12 Built-in + Custom):</label>
-            <div class="tone-select-row">
-                <select id="presetToneSelect">
-                    <option value="aurora">1. Aurora Chime</option>
-                    <option value="ocean">2. Ocean Wave Bell</option>
-                    <option value="sunrise">3. Morning Sunrise</option>
-                    <option value="crystal">4. Crystal Drops</option>
-                    <option value="classic">5. Classic Alarm Bell</option>
-                    <option value="marimba">6. Soft Marimba</option>
-                    <option value="radar">7. Digital Radar</option>
-                    <option value="zen">8. Zen Temple Gong</option>
-                    <option value="cascade">9. Sky Cascade</option>
-                    <option value="pulse">10. Cyber Pulse</option>
-                    <option value="harp">11. Gentle Harp</option>
-                    <option value="urgent">12. Urgent Alert</option>
-                    <option value="custom">Custom Uploaded Audio</option>
-                </select>
-                <button type="button" class="preview-btn" id="previewToneBtn">Test</button>
+    <div class="app-shell">
+        <!-- Top Editorial Header with Progress Ring & Theme Switch -->
+        <header class="app-header">
+            <div class="brand-cluster">
+                <div class="brand-badge">PD</div>
+                <div>
+                    <h1>PingDo</h1>
+                    <p class="subtitle">Precision Schedule &amp; Alarm Studio</p>
+                </div>
             </div>
 
-            <label for="ringtoneInput" class="upload-label">Or Upload Your Own Audio:</label>
-            <input type="file" id="ringtoneInput" accept="audio/*">
-        </div>
+            <div class="header-controls">
+                <div class="progress-ring-box" title="Completion Progress">
+                    <svg class="progress-svg" width="44" height="44" viewBox="0 0 44 44">
+                        <circle class="ring-track" cx="22" cy="22" r="18"></circle>
+                        <circle class="ring-fill" id="progressCircle" cx="22" cy="22" r="18"></circle>
+                    </svg>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <button type="button" class="pill-action-btn" id="notifyPermBtn" title="Enable Browser Alerts">
+                    Notify
+                </button>
+                <button type="button" class="pill-action-btn accent-outline" id="themeToggleBtn">
+                    Light Mint
+                </button>
+            </div>
+        </header>
 
-        <button type="button" class="primary-cta" id="addBtn">+ Add Task</button>
+        <!-- Bento Composer Card -->
+        <section class="composer-card" id="composerCard">
+            <div class="composer-top">
+                <input type="text" id="taskTitle" placeholder="Write a task or deadline...">
+                <span class="edit-badge" id="editingBadge" hidden>Editing</span>
+            </div>
+
+            <!-- Date, Time & Repeat Bento Grid -->
+            <div class="bento-grid-3">
+                <button type="button" class="bento-tile" id="openCalendarBtn">
+                    <span class="tile-label">Date</span>
+                    <strong id="selectedDateLabel">Pick date</strong>
+                </button>
+
+                <button type="button" class="bento-tile" id="openClockBtn">
+                    <span class="tile-label">Time</span>
+                    <strong id="selectedTimeLabel">Pick time</strong>
+                </button>
+
+                <div class="bento-tile select-tile">
+                    <label for="repeatSelect" class="tile-label">Repeat</label>
+                    <select id="repeatSelect">
+                        <option value="none">Once</option>
+                        <option value="daily">Daily</option>
+                        <option value="weekdays">Weekdays</option>
+                        <option value="weekly">Weekly</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Priority & Ringtone Row -->
+            <div class="bento-grid-2">
+                <div class="bento-tile">
+                    <span class="tile-label">Priority</span>
+                    <div class="priority-pills" id="priorityPills">
+                        <button type="button" class="prio-btn" data-prio="low">Low</button>
+                        <button type="button" class="prio-btn active" data-prio="medium">Med</button>
+                        <button type="button" class="prio-btn" data-prio="high">High</button>
+                    </div>
+                </div>
+
+                <div class="bento-tile">
+                    <div class="volume-head">
+                        <label for="volumeSlider" class="tile-label">Alarm Volume</label>
+                        <span id="volumeLabel">80%</span>
+                    </div>
+                    <input type="range" id="volumeSlider" min="10" max="100" value="80">
+                </div>
+            </div>
+
+            <!-- 12 Built-in Ringtones + Upload -->
+            <div class="tone-panel">
+                <div class="tone-row">
+                    <select id="presetToneSelect" aria-label="Select Ringtone">
+                        <option value="aurora">01. Aurora Chime</option>
+                        <option value="ocean">02. Ocean Wave Bell</option>
+                        <option value="sunrise">03. Morning Sunrise</option>
+                        <option value="crystal">04. Crystal Drops</option>
+                        <option value="classic">05. Classic Alarm Bell</option>
+                        <option value="marimba">06. Soft Marimba</option>
+                        <option value="radar">07. Digital Radar</option>
+                        <option value="zen">08. Zen Temple Gong</option>
+                        <option value="cascade">09. Sky Cascade</option>
+                        <option value="pulse">10. Cyber Pulse</option>
+                        <option value="harp">11. Gentle Harp</option>
+                        <option value="urgent">12. Urgent Alert</option>
+                        <option value="custom">Custom Uploaded Audio</option>
+                    </select>
+                    <button type="button" class="test-tone-btn" id="previewToneBtn">Test</button>
+                </div>
+
+                <label class="file-strip" for="ringtoneInput">
+                    <span>+ Upload custom audio (MP3/OGG/WAV)</span>
+                    <input type="file" id="ringtoneInput" accept="audio/*">
+                </label>
+            </div>
+
+            <div class="composer-actions">
+                <button type="button" class="secondary-cta" id="cancelEditBtn" hidden>Cancel Edit</button>
+                <button type="button" class="primary-cta" id="addBtn">+ Add Task</button>
+            </div>
+        </section>
+
+        <!-- Utility Toolbar: Search, Filter, PDF & JSON Backup -->
+        <section class="toolbar-section">
+            <div class="search-wrap">
+                <input type="search" id="searchInput" placeholder="Search tasks by title or priority...">
+            </div>
+
+            <div class="filter-export-row">
+                <div class="filter-bar" id="filterBar">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="active">Active</button>
+                    <button type="button" class="filter-btn" data-filter="done">Done</button>
+                </div>
+
+                <div class="data-actions">
+                    <button type="button" class="mini-tool-btn" id="exportPdfBtn">PDF</button>
+                    <button type="button" class="mini-tool-btn" id="exportJsonBtn">Backup</button>
+                    <label class="mini-tool-btn import-label" for="importJsonInput">
+                        Restore
+                        <input type="file" id="importJsonInput" accept="application/json">
+                    </label>
+                </div>
+            </div>
+
+            <div class="status-strip">
+                <span id="taskCounter">0 of 0 completed</span>
+                <button type="button" class="clear-done-btn" id="clearDoneBtn">Clear Done</button>
+            </div>
+        </section>
+
+        <!-- Task List -->
+        <main id="taskList" class="task-list"></main>
     </div>
 
-    <!-- Task list header, PDF export button, and filter pills -->
-    <div class="list-header">
-        <span>Your Tasks</span>
-        <div class="list-header-actions">
-            <span id="taskCounter">0/0 done</span>
-            <button type="button" class="pdf-export-btn" id="exportPdfBtn">Export PDF</button>
-        </div>
-    </div>
-
-    <div class="filter-bar" id="filterBar">
-        <button type="button" class="filter-btn active" data-filter="all">All</button>
-        <button type="button" class="filter-btn" data-filter="active">Active</button>
-        <button type="button" class="filter-btn" data-filter="done">Done</button>
-    </div>
-
-    <div id="taskList"></div>
-
-    <!-- Printable PDF sheet (visible only when exporting/printing PDF) -->
+    <!-- Printable PDF Sheet -->
     <section id="printSheet" class="print-only" aria-hidden="true"></section>
 
-    <!-- Custom calendar picker modal -->
+    <!-- Custom Calendar Modal -->
     <div class="modal-backdrop" id="calendarModal">
         <div class="modal-box">
             <div class="modal-header">
@@ -98,12 +173,12 @@
             <div class="calendar-grid" id="calendarGrid"></div>
             <div class="modal-actions">
                 <button type="button" class="secondary-btn" id="closeCalendarBtn">Cancel</button>
-                <button type="button" id="confirmDateBtn">Done</button>
+                <button type="button" id="confirmDateBtn">Apply Date</button>
             </div>
         </div>
     </div>
 
-    <!-- Custom artificial analog clock picker modal -->
+    <!-- Custom Artificial Analog Clock Modal -->
     <div class="modal-backdrop" id="clockModal">
         <div class="modal-box">
             <div class="clock-readout">
@@ -129,12 +204,19 @@
         </div>
     </div>
 
-    <!-- Full-screen alarm alert overlay -->
+    <!-- Full-Screen Alarm Overlay with Snooze -->
     <div id="alarmPopup">
-        <div class="alarm-ring-circle">&#9200;</div>
-        <h1>Task Reminder!</h1>
-        <p id="alarmTaskName"></p>
-        <button type="button" id="stopAlarmBtn">Stop Alarm</button>
+        <div class="alarm-card">
+            <div class="alarm-pulse-icon">&#9200;</div>
+            <span class="alarm-kicker">SCHEDULED ALERT</span>
+            <h1 id="alarmTaskName">Task Reminder</h1>
+            <p class="alarm-sub" id="alarmTaskMeta"></p>
+            <div class="snooze-row">
+                <button type="button" class="snooze-btn" data-mins="5">Snooze 5m</button>
+                <button type="button" class="snooze-btn" data-mins="10">Snooze 10m</button>
+            </div>
+            <button type="button" id="stopAlarmBtn">Dismiss Alarm</button>
+        </div>
     </div>
 
     <audio id="alarmAudio" loop></audio>
