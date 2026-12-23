@@ -82,3 +82,12 @@ function renderSelectedDay() {
         while(habit.checks?.includes(dateKey(cursor))) { count++; cursor.setDate(cursor.getDate()-1); }
         return count;
     }
+function renderHabits() {
+        $('habitList').innerHTML = habits.length ? habits.map(h=>{
+            const done = (h.checks||[]).includes(dateKey(new Date()));
+            return `<article class="habit-card"><div class="habit-card-main"><button class="habit-check ${done?'checked':''}" data-habit-check="${h.id}" aria-label="Mark ${safe(h.name)} complete">${done?'✓':''}</button><div><h3>${safe(h.name)}</h3><p>${h.frequency==='weekdays'?'Weekdays':h.frequency==='weekly'?'Weekly':'Every day'} · 🔥 ${streak(h)} day streak</p></div></div><div class="habit-card-actions"><span class="habit-progress">${(h.checks||[]).length} check-ins</span><button class="habit-delete" data-habit-delete="${h.id}" aria-label="Delete habit">×</button></div></article>`;
+        }).join('') : '<article class="feature-card empty-state">No habits yet. Add one small routine above.</article>';
+        $('habitList').querySelectorAll('[data-habit-check]').forEach(b=>b.addEventListener('click',()=>toggleHabit(b.dataset.habitCheck)));
+        $('habitList').querySelectorAll('[data-habit-delete]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Delete this habit and its check-in history?')){habits=habits.filter(h=>String(h.id)!==b.dataset.habitDelete);persistHabits();}}));
+        renderDashboard();
+    }
