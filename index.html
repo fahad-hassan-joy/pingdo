@@ -1,225 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0d9488">
-    <title>PingDo - Tactile Task &amp; Alarm Studio</title>
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" href="icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
+<title>PingDo — Personal Productivity OS</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="app-shell">
-        <!-- Top Editorial Header with Progress Ring & Theme Switch -->
-        <header class="app-header">
-            <div class="brand-cluster">
-                <div class="brand-badge">PD</div>
-                <div>
-                    <h1>PingDo</h1>
-                    <p class="subtitle">Precision Schedule &amp; Alarm Studio</p>
-                </div>
-            </div>
-
-            <div class="header-controls">
-                <div class="progress-ring-box" title="Completion Progress">
-                    <svg class="progress-svg" width="44" height="44" viewBox="0 0 44 44">
-                        <circle class="ring-track" cx="22" cy="22" r="18"></circle>
-                        <circle class="ring-fill" id="progressCircle" cx="22" cy="22" r="18"></circle>
-                    </svg>
-                    <span id="progressPercent">0%</span>
-                </div>
-                <button type="button" class="pill-action-btn" id="notifyPermBtn" title="Enable Browser Alerts">
-                    Notify
-                </button>
-                <button type="button" class="pill-action-btn accent-outline" id="themeToggleBtn">
-                    Light Mint
-                </button>
-            </div>
-        </header>
-
-        <!-- Bento Composer Card -->
-        <section class="composer-card" id="composerCard">
-            <div class="composer-top">
-                <input type="text" id="taskTitle" placeholder="Write a task or deadline...">
-                <span class="edit-badge" id="editingBadge" hidden>Editing</span>
-            </div>
-
-            <!-- Date, Time & Repeat Bento Grid -->
-            <div class="bento-grid-3">
-                <button type="button" class="bento-tile" id="openCalendarBtn">
-                    <span class="tile-label">Date</span>
-                    <strong id="selectedDateLabel">Pick date</strong>
-                </button>
-
-                <button type="button" class="bento-tile" id="openClockBtn">
-                    <span class="tile-label">Time</span>
-                    <strong id="selectedTimeLabel">Pick time</strong>
-                </button>
-
-                <div class="bento-tile select-tile">
-                    <label for="repeatSelect" class="tile-label">Repeat</label>
-                    <select id="repeatSelect">
-                        <option value="none">Once</option>
-                        <option value="daily">Daily</option>
-                        <option value="weekdays">Weekdays</option>
-                        <option value="weekly">Weekly</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Priority & Ringtone Row -->
-            <div class="bento-grid-2">
-                <div class="bento-tile">
-                    <span class="tile-label">Priority</span>
-                    <div class="priority-pills" id="priorityPills">
-                        <button type="button" class="prio-btn" data-prio="low">Low</button>
-                        <button type="button" class="prio-btn active" data-prio="medium">Med</button>
-                        <button type="button" class="prio-btn" data-prio="high">High</button>
-                    </div>
-                </div>
-
-                <div class="bento-tile">
-                    <div class="volume-head">
-                        <label for="volumeSlider" class="tile-label">Alarm Volume</label>
-                        <span id="volumeLabel">80%</span>
-                    </div>
-                    <input type="range" id="volumeSlider" min="10" max="100" value="80">
-                </div>
-            </div>
-
-            <!-- 12 Built-in Ringtones + Upload -->
-            <div class="tone-panel">
-                <div class="tone-row">
-                    <select id="presetToneSelect" aria-label="Select Ringtone">
-                        <option value="aurora">01. Aurora Chime</option>
-                        <option value="ocean">02. Ocean Wave Bell</option>
-                        <option value="sunrise">03. Morning Sunrise</option>
-                        <option value="crystal">04. Crystal Drops</option>
-                        <option value="classic">05. Classic Alarm Bell</option>
-                        <option value="marimba">06. Soft Marimba</option>
-                        <option value="radar">07. Digital Radar</option>
-                        <option value="zen">08. Zen Temple Gong</option>
-                        <option value="cascade">09. Sky Cascade</option>
-                        <option value="pulse">10. Cyber Pulse</option>
-                        <option value="harp">11. Gentle Harp</option>
-                        <option value="urgent">12. Urgent Alert</option>
-                        <option value="custom">Custom Uploaded Audio</option>
-                    </select>
-                    <button type="button" class="test-tone-btn" id="previewToneBtn">Test</button>
-                </div>
-
-                <label class="file-strip" for="ringtoneInput">
-                    <span>+ Upload custom audio (MP3/OGG/WAV)</span>
-                    <input type="file" id="ringtoneInput" accept="audio/*">
-                </label>
-            </div>
-
-            <div class="composer-actions">
-                <button type="button" class="secondary-cta" id="cancelEditBtn" hidden>Cancel Edit</button>
-                <button type="button" class="primary-cta" id="addBtn">+ Add Task</button>
-            </div>
-        </section>
-
-        <!-- Utility Toolbar: Search, Filter, PDF & JSON Backup -->
-        <section class="toolbar-section">
-            <div class="search-wrap">
-                <input type="search" id="searchInput" placeholder="Search tasks by title or priority...">
-            </div>
-
-            <div class="filter-export-row">
-                <div class="filter-bar" id="filterBar">
-                    <button type="button" class="filter-btn active" data-filter="all">All</button>
-                    <button type="button" class="filter-btn" data-filter="active">Active</button>
-                    <button type="button" class="filter-btn" data-filter="done">Done</button>
-                </div>
-
-                <div class="data-actions">
-                    <button type="button" class="mini-tool-btn" id="exportPdfBtn">PDF</button>
-                    <button type="button" class="mini-tool-btn" id="exportJsonBtn">Backup</button>
-                    <label class="mini-tool-btn import-label" for="importJsonInput">
-                        Restore
-                        <input type="file" id="importJsonInput" accept="application/json">
-                    </label>
-                </div>
-            </div>
-
-            <div class="status-strip">
-                <span id="taskCounter">0 of 0 completed</span>
-                <button type="button" class="clear-done-btn" id="clearDoneBtn">Clear Done</button>
-            </div>
-        </section>
-
-        <!-- Task List -->
-        <main id="taskList" class="task-list"></main>
-    </div>
-
-    <!-- Printable PDF Sheet -->
-    <section id="printSheet" class="print-only" aria-hidden="true"></section>
-
-    <!-- Custom Calendar Modal -->
-    <div class="modal-backdrop" id="calendarModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <button type="button" class="nav-btn" id="prevMonthBtn">&lt;</button>
-                <h3 id="calendarMonthLabel"></h3>
-                <button type="button" class="nav-btn" id="nextMonthBtn">&gt;</button>
-            </div>
-            <div class="weekdays">
-                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
-                <span>Thu</span><span>Fri</span><span>Sat</span>
-            </div>
-            <div class="calendar-grid" id="calendarGrid"></div>
-            <div class="modal-actions">
-                <button type="button" class="secondary-btn" id="closeCalendarBtn">Cancel</button>
-                <button type="button" id="confirmDateBtn">Apply Date</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Custom Artificial Analog Clock Modal -->
-    <div class="modal-backdrop" id="clockModal">
-        <div class="modal-box">
-            <div class="clock-readout">
-                <button type="button" class="time-tab active" id="hourTab">09</button>
-                <span class="colon">:</span>
-                <button type="button" class="time-tab" id="minuteTab">00</button>
-                <div class="ampm-toggle">
-                    <button type="button" class="ampm-btn active" id="amBtn">AM</button>
-                    <button type="button" class="ampm-btn" id="pmBtn">PM</button>
-                </div>
-            </div>
-
-            <div class="clock-face" id="clockFace">
-                <div class="clock-hand" id="clockHand"></div>
-                <div class="clock-center"></div>
-                <div id="clockNumbers"></div>
-            </div>
-
-            <div class="modal-actions">
-                <button type="button" class="secondary-btn" id="closeClockBtn">Cancel</button>
-                <button type="button" id="confirmTimeBtn">Set Time</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Full-Screen Alarm Overlay with Snooze -->
-    <div id="alarmPopup">
-        <div class="alarm-card">
-            <div class="alarm-pulse-icon">&#9200;</div>
-            <span class="alarm-kicker">SCHEDULED ALERT</span>
-            <h1 id="alarmTaskName">Task Reminder</h1>
-            <p class="alarm-sub" id="alarmTaskMeta"></p>
-            <div class="snooze-row">
-                <button type="button" class="snooze-btn" data-mins="5">Snooze 5m</button>
-                <button type="button" class="snooze-btn" data-mins="10">Snooze 10m</button>
-            </div>
-            <button type="button" id="stopAlarmBtn">Dismiss Alarm</button>
-        </div>
-    </div>
-
-    <audio id="alarmAudio" loop></audio>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<div class="app" id="app">
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="#dashboard"><span class="brand-mark">P</span><span><b>PingDo</b><small>PERSONAL WORKSPACE</small></span></a>
+ <div class="profile-switch"><span class="avatar">J</span><select id="profileSelect" aria-label="Workspace profile"></select><button class="icon-btn" id="addProfile" title="Add profile">＋</button></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav id="mainNav">
+  <button class="nav-item active" data-page="dashboard"><i>◫</i> Overview</button>
+  <button class="nav-item" data-page="tasks"><i>☷</i> Tasks <span class="nav-count" id="navTaskCount">0</span></button>
+  <button class="nav-item" data-page="trash"><i>♲</i> Trash & Restore</button>
+  <button class="nav-item" data-page="board"><i>▦</i> Kanban Board</button>
+  <button class="nav-item" data-page="calendar"><i>▣</i> Calendar</button>
+  <button class="nav-item" data-page="timeblocks"><i>◷</i> Time Blocking</button>
+  <button class="nav-item" data-page="habits"><i>◉</i> Habit Tracker</button>
+  <button class="nav-item" data-page="focus"><i>◷</i> Focus Timer</button>
+  <button class="nav-item" data-page="goals"><i>⚑</i> Goals & Milestones</button>
+  <button class="nav-item" data-page="matrix"><i>⊞</i> Priority Matrix</button>
+  <div class="nav-label">LIFE MANAGER</div>
+  <button class="nav-item" data-page="expenses"><i>＄</i> Expenses</button>
+  <button class="nav-item" data-page="wellness"><i>♡</i> Wellness</button>
+  <button class="nav-item" data-page="reading"><i>▤</i> Reading</button>
+  <button class="nav-item" data-page="notes"><i>✎</i> Notes & Vision</button>
+  <div class="nav-label">INSIGHTS & TOOLS</div>
+  <button class="nav-item" data-page="insights"><i>▥</i> Analytics</button>
+  <button class="nav-item" data-page="templates"><i>▧</i> Templates</button>
+  <button class="nav-item" data-page="settings"><i>⚙</i> Settings & Backup</button>
+ </nav>
+ <div class="sidebar-bottom"><div class="offline-pill"><span></span> Offline-first workspace</div><small>All data stays on this device</small></div>
+</aside>
+<main class="main-area">
+<header class="topbar"><button class="icon-btn mobile-menu" id="menuToggle">☰</button><div class="crumb"><span>Workspace</span><b id="pageTitle">Overview</b></div><div class="top-actions"><button class="icon-btn" id="globalSearchBtn" title="Search (Ctrl+K)">⌕</button><button class="icon-btn" id="notifyBtn" title="Enable notifications">♧</button><span class="today-label" id="todayLabel"></span><button class="primary-btn" id="quickAdd">＋ New task</button></div></header>
+<section class="page-wrap" id="pageContent"></section>
+<footer class="footer">PingDo · Private by design · Your data is stored locally in this browser</footer>
+</main></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-layer" id="modalLayer" aria-hidden="true"><div class="modal" id="modal"></div></div>
+<div class="alarm-overlay" id="alarmOverlay"><div class="alarm-dialog"><div class="alarm-symbol">◷</div><p class="eyebrow">PINGDO REMINDER</p><h2 id="alarmTitle">Reminder</h2><p id="alarmDescription"></p><div class="modal-actions"><button class="btn" id="snoozeAlarm">Snooze 5 min</button><button class="primary-btn" id="dismissAlarm">Dismiss</button></div></div></div>
+<audio id="alarmAudio" loop></audio>
+<script src="app.js"></script>
+</body></html>
