@@ -67,3 +67,18 @@ function renderFeatureCalendar() {
         $('featureCalendarGrid').querySelectorAll('[data-date]').forEach(btn=>btn.addEventListener('click',()=>{selectedCalendarDate=btn.dataset.date;renderFeatureCalendar();renderSelectedDay();}));
         renderSelectedDay();
     }
+function renderSelectedDay() {
+        const date = parseKey(selectedCalendarDate);
+        $('selectedDayHeading').textContent = date.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+        const list = (window.tasks||[]).filter(t=>t.date===selectedCalendarDate).sort((a,b)=>taskTime(a).localeCompare(taskTime(b)));
+        $('selectedDayTasks').innerHTML = list.length ? list.map(t=>`<div class="agenda-item"><span class="agenda-time">${safe(t.time||'—')}</span><span class="agenda-title ${t.completed?'is-done':''}">${safe(t.title)}</span><span class="agenda-state">${t.completed?'Done':(t.priority||'medium')}</span></div>`).join('') : '<p class="empty-state">No tasks planned for this day.</p>';
+    }
+    $('featurePrevMonth').addEventListener('click',()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderFeatureCalendar();});
+    $('featureNextMonth').addEventListener('click',()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderFeatureCalendar();});
+    $('featureTodayBtn').addEventListener('click',()=>{calendarDate=new Date();selectedCalendarDate=dateKey(new Date());renderFeatureCalendar();});
+
+    function streak(habit) {
+        let count=0, cursor=new Date();
+        while(habit.checks?.includes(dateKey(cursor))) { count++; cursor.setDate(cursor.getDate()-1); }
+        return count;
+    }
