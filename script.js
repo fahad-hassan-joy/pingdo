@@ -1,5 +1,6 @@
 // Application state persisted in localStorage
 let tasks = JSON.parse(localStorage.getItem('myTasks')) || [];
+Object.defineProperty(window, 'tasks', { configurable: true, get: () => tasks });
 let customToneUrl = localStorage.getItem('customTone') || '';
 let activePreset = localStorage.getItem('pingdoPresetTone') || 'aurora';
 let activeTheme = localStorage.getItem('pingdoTheme') || 'dark';
