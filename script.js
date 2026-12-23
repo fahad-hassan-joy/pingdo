@@ -885,10 +885,8 @@ document.querySelectorAll('.snooze-btn').forEach(btn => {
 });
 
 stopAlarmBtn.addEventListener('click', dismissAlarmSound);
-
 // Register Service Worker if available
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
 }
-
 saveAndRender();
