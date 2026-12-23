@@ -35,7 +35,6 @@ const clearDoneBtn = document.getElementById('clearDoneBtn');
 const printSheet = document.getElementById('printSheet');
 const progressCircle = document.getElementById('progressCircle');
 const progressPercent = document.getElementById('progressPercent');
-
 // Theme initialization
 function applyTheme(theme) {
     const isMint = theme === 'mint';
