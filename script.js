@@ -35,6 +35,7 @@ const clearDoneBtn = document.getElementById('clearDoneBtn');
 const printSheet = document.getElementById('printSheet');
 const progressCircle = document.getElementById('progressCircle');
 const progressPercent = document.getElementById('progressPercent');
+
 // Theme initialization
 function applyTheme(theme) {
     const isMint = theme === 'mint';
@@ -49,6 +50,7 @@ themeToggleBtn.addEventListener('click', () => {
     activeTheme = activeTheme === 'mint' ? 'dark' : 'mint';
     applyTheme(activeTheme);
 });
+
 // Browser Notification Permission
 notifyPermBtn.addEventListener('click', async () => {
     if (!('Notification' in window)) {
@@ -544,7 +546,7 @@ function moveTask(id, direction) {
 }
 
 function toggleComplete(id) {
-    tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+    tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed, completedAt: !t.completed ? new Date().toISOString() : null } : t);
     saveAndRender();
 }
 
@@ -664,6 +666,7 @@ function saveAndRender() {
             </div>
         `;
     });
+    if (typeof window.refreshProductivityViews === 'function') window.refreshProductivityViews();
 }
 
 // Google Calendar Web URL + .ICS File Export
