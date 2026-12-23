@@ -49,7 +49,6 @@ themeToggleBtn.addEventListener('click', () => {
     activeTheme = activeTheme === 'mint' ? 'dark' : 'mint';
     applyTheme(activeTheme);
 });
-
 // Browser Notification Permission
 notifyPermBtn.addEventListener('click', async () => {
     if (!('Notification' in window)) {
