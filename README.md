@@ -65,7 +65,79 @@ No account registration, backend server, or complicated setup required.
 | 📲 | **PWA &amp; APK Friendly** | Includes `manifest.json` and `sw.js` for home-screen install and Android WebView wrappers. |
 
 ---
+🚀 Features
 
+Feature
+
+Description
+
+📊 Progress Tracking
+
+Live completion ring, task statistics, and progress tracking.
+
+🔎 Smart Search
+
+Instantly search tasks and filter by All, Active, or Done.
+
+🗓️ Custom Calendar
+
+Interactive calendar with month and year navigation.
+
+🕰️ Analog Clock Picker
+
+Custom time selection with animated clock hands and AM/PM support.
+
+🔁 Recurring Tasks
+
+Once, Daily, Weekdays, and Weekly scheduling.
+
+🎯 Priority Management
+
+Organize tasks with Low, Medium, and High priorities.
+
+✏️ Task Editing
+
+Edit saved tasks and rearrange task order.
+
+🔔 12 Built-in Ringtones
+
+Offline synthesized alarm sounds powered by the Web Audio API.
+
+🎵 Custom Audio
+
+Upload personal MP3, OGG, or WAV alarm sounds.
+
+⏰ Smart Snooze
+
+Full-screen alarm alerts with 5-minute and 10-minute snooze options.
+
+🔔 Browser Notifications
+
+Optional browser notification support.
+
+📅 Calendar Integration
+
+Google Calendar links and downloadable ICS event files.
+
+📄 PDF Export
+
+Print-ready task schedule export.
+
+💾 Backup & Restore
+
+Export and restore tasks using JSON files.
+
+🎨 Dual Themes
+
+Ocean Deep and Light Mint themes.
+
+📱 PWA Support
+
+Installable web app with offline asset caching.
+
+🤖 Android Friendly
+
+Suitable for Android WebView and APK wrappers.
 ## 🗂️ Project Structure
 
 ```text
