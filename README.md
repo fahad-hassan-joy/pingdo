@@ -1,25 +1,33 @@
+🔔 PingDo
+
 <div align="center">
 
-  <img src="icon.svg" alt="PingDo App Icon" width="124" height="124" />
+  <img src="icon.svg" alt="PingDo App Icon" width="120" height="120" />
 
-  <h1>PingDo</h1>
+PingDo
 
-  <p>
-    <strong>Tactile Task &amp; Alarm Studio • Bento UI • 12 Offline Ringtones • PWA Ready</strong><br />
-    <em>Plan with precision, snooze when needed, export anywhere.</em>
-  </p>
+Smart Task Scheduler & Personal Alarm Studio
 
-  <p>
-    <a href="https://fahad-hassan-joy.github.io/pingdo/">
-      <img src="https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" />
-    </a>
-    <img src="https://img.shields.io/badge/UI-Tactile%20Bento-14b8a6?style=for-the-badge" alt="UI" />
-    <img src="https://img.shields.io/badge/Themes-Ocean%20Deep%20%7C%20Light%20Mint-0284c7?style=for-the-badge" alt="Themes" />
-    <img src="https://img.shields.io/badge/Audio-Web%20Audio%20API-0f766e?style=for-the-badge" alt="Audio" />
-    <img src="https://img.shields.io/badge/PWA-Offline%20Ready-065f46?style=for-the-badge" alt="PWA" />
-  </p>
+Plan your day, manage your tasks, and never miss an important moment.
+
+  <br />
+
+
+
+
+
+
+
 
 </div>
+
+✨ About PingDo
+
+PingDo is a lightweight, browser-based task management and alarm application designed to make everyday planning easier.
+
+Built with HTML, CSS, and Vanilla JavaScript, PingDo combines task scheduling, recurring alarms, custom audio, calendar integration, and backup tools in a modern tactile Bento-style interface.
+
+No account registration, backend server, or complicated setup required.
 
 ---
 
