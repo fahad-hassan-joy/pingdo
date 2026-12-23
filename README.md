@@ -136,7 +136,57 @@ Ocean Deep and Light Mint themes.
 Installable web app with offline asset caching.
 
 🤖 Android Friendly
+🎵 Built-in Ringtones
 
+PingDo includes 12 synthesized alarm sounds:
+
+Aurora Chime
+
+Ocean Wave Bell
+
+Morning Sunrise
+
+Crystal Drops
+
+Classic Alarm Bell
+
+Soft Marimba
+
+Digital Radar
+
+Zen Temple Gong
+
+Sky Cascade
+
+Cyber Pulse
+
+Gentle Harp
+
+Urgent Alert
+
+You can preview each ringtone, adjust the volume, or upload your own audio.
+
+🎨 Themes
+
+PingDo comes with two visual themes.
+
+Ocean Deep
+
+Light Mint
+
+Dark interface
+
+Light interface
+
+Deep ocean-inspired colors
+
+Fresh mint-inspired colors
+
+Comfortable low-light appearance
+
+Clean and bright appearance
+
+Your selected theme is saved locally in your browser.
 Suitable for Android WebView and APK wrappers.
 ## 🗂️ Project Structure
 
