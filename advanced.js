@@ -50,3 +50,20 @@ document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click
         $('todayAgenda').innerHTML = agenda.length ? agenda.map(t=>`<div class="agenda-item"><span class="agenda-time">${safe(t.time || '—')}</span><span class="agenda-title ${t.completed?'is-done':''}">${safe(t.title)}</span><span class="agenda-state">${t.completed?'Done':(t.priority||'medium')}</span></div>`).join('') : '<p class="empty-state">Nothing scheduled for today. Enjoy the breathing room or add a task.</p>';
         $('dashboardHabits').innerHTML = habits.length ? habits.slice(0,5).map(h=>`<div class="habit-mini"><span>${safe(h.name)}</span><span class="habit-streak">🔥 ${streak(h)} day streak</span></div>`).join('') : '<p class="empty-state">Add a small daily habit to get started.</p>';
     }
+function renderFeatureCalendar() {
+        const year = calendarDate.getFullYear(), month = calendarDate.getMonth();
+        $('featureMonthLabel').textContent = calendarDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+        const first = new Date(year,month,1).getDay(), count = new Date(year,month+1,0).getDate();
+        const tasks = window.tasks || [];
+        let html = '';
+        for(let i=0;i<first;i++) html += '<span class="calendar-blank"></span>';
+        for(let day=1;day<=count;day++) {
+            const key = dateKey(new Date(year,month,day));
+            const dayTasks = tasks.filter(t=>t.date===key);
+            const classes = ['feature-day', key===dateKey(new Date())?'is-today':'', key===selectedCalendarDate?'is-selected':''].filter(Boolean).join(' ');
+            html += `<button class="${classes}" data-date="${key}"><span>${day}</span>${dayTasks.length?`<i class="day-dot" title="${dayTasks.length} task(s)"></i>`:''}</button>`;
+        }
+        $('featureCalendarGrid').innerHTML = html;
+        $('featureCalendarGrid').querySelectorAll('[data-date]').forEach(btn=>btn.addEventListener('click',()=>{selectedCalendarDate=btn.dataset.date;renderFeatureCalendar();renderSelectedDay();}));
+        renderSelectedDay();
+    }
