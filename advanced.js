@@ -30,3 +30,23 @@ function dateKey(date) {
         if (view === 'focus') renderFocusHistory();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+    document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.go)));
+
+    function taskDate(task) { return task.date || ''; }
+    function taskTime(task) { return task.time || '23:59'; }
+    function taskDateTime(task) { return new Date(`${taskDate(task)}T${taskTime(task)}:00`); }
+    function renderDashboard() {
+        const now = new Date(), today = dateKey(now);
+        $('greetingTitle').textContent = `${now.getHours()<12?'Good morning':now.getHours()<18?'Good afternoon':'Good evening'} 👋`;
+        $('todayLongLabel').textContent = now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+        const todays = (window.tasks || []).filter(t => taskDate(t) === today);
+        $('dashToday').textContent = todays.length;
+        $('dashDone').textContent = (window.tasks || []).filter(t => t.completed).length;
+        $('dashHabits').textContent = habits.length;
+        const todayMinutes = sessions.filter(s => s.date === today && s.mode === 'focus').reduce((n,s)=>n+s.minutes,0);
+        $('dashFocus').textContent = todayMinutes >= 60 ? `${Math.floor(todayMinutes/60)}h ${todayMinutes%60}m` : `${todayMinutes}m`;
+        const agenda = todays.sort((a,b)=>taskTime(a).localeCompare(taskTime(b)));
+        $('todayAgenda').innerHTML = agenda.length ? agenda.map(t=>`<div class="agenda-item"><span class="agenda-time">${safe(t.time || '—')}</span><span class="agenda-title ${t.completed?'is-done':''}">${safe(t.title)}</span><span class="agenda-state">${t.completed?'Done':(t.priority||'medium')}</span></div>`).join('') : '<p class="empty-state">Nothing scheduled for today. Enjoy the breathing room or add a task.</p>';
+        $('dashboardHabits').innerHTML = habits.length ? habits.slice(0,5).map(h=>`<div class="habit-mini"><span>${safe(h.name)}</span><span class="habit-streak">🔥 ${streak(h)} day streak</span></div>`).join('') : '<p class="empty-state">Add a small daily habit to get started.</p>';
+    }
